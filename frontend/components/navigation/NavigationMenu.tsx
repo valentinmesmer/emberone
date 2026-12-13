@@ -28,6 +28,7 @@ import {
 } from '@/components/navigation/OrganizationNavSwitcher';
 import { useAuth } from '@/hooks/useAuth';
 import { useHasEmberOneUserId } from '@/hooks/useHasEmberOneUserId';
+import { useInstanceNotices } from '@/hooks/useInstanceNotices';
 import { useMounted } from '@/hooks/useMounted';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useWorkspaceOrganizations } from '@/hooks/useWorkspaceOrganizations';
@@ -228,6 +229,7 @@ export function NavigationMenu({
   orgBadges = {},
 }: NavigationMenuProps) {
   const t = useTranslation();
+  const { imprintUrl, privacyUrl } = useInstanceNotices();
   const router = useRouter();
   const pathname = usePathname();
   const hasEmberOneUserId = useHasEmberOneUserId();
@@ -764,6 +766,21 @@ export function NavigationMenu({
               <LogOut className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
               <span className="min-w-0 flex-1 text-left">{t('common.logout')}</span>
             </button>
+          ) : null}
+          {imprintUrl || privacyUrl ? (
+            <p className="px-2.5 pt-2 text-xs text-[var(--text-secondary)] sm:px-3">
+              {imprintUrl ? (
+                <a href={imprintUrl} className="hover:underline">
+                  {t('app.imprint')}
+                </a>
+              ) : null}
+              {imprintUrl && privacyUrl ? ' · ' : null}
+              {privacyUrl ? (
+                <a href={privacyUrl} className="hover:underline">
+                  {t('app.privacy')}
+                </a>
+              ) : null}
+            </p>
           ) : null}
         </div>
       </div>

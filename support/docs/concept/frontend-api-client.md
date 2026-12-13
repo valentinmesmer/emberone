@@ -77,10 +77,12 @@ Beispiele: `lib/list/todoList.ts` + `lib/store/queries/todos.ts`, `lib/list/noti
 | `NEXT_PUBLIC_AUTHENTIK_SCOPE` | OIDC Scopes |
 | `NEXT_PUBLIC_GEOCODER_URL` | Address-Input (Photon-Basis-URL; leer = keine Vorschläge) |
 | `NEXT_PUBLIC_REALTIME_ENABLED` | Client-Toggle (Default an; `"false"` schaltet ab), in Docker aktuell nicht aus `runtime-config.json` befüllt |
+| `NEXT_PUBLIC_IMPRINT_URL`, `NEXT_PUBLIC_PRIVACY_URL` | Impressum/Datenschutz des Betreibers im Menü (`useInstanceNotices`); leer = kein Link |
+| `NEXT_PUBLIC_TEST_NOTICE` | `"true"` zeigt den Testbetrieb-Hinweis über dem Inhalt; sonst nichts |
 
 **Lokal:** `.env` - Next/Turbopack inlined `process.env.NEXT_PUBLIC_*`.
 
-**Docker:** Entrypoint schreibt `public/runtime-config.json` (`frontend/docker/write-runtime-config.cjs`) nur für API/Auth/Geocoder. `NEXT_PUBLIC_REALTIME_ENABLED` wird dort aktuell nicht geschrieben. Client fetcht `/runtime-config.json` (`cache: 'no-store'`), merged über Env-Fallback. SSR nutzt nur `process.env`.
+**Docker:** Entrypoint schreibt `public/runtime-config.json` (`frontend/docker/write-runtime-config.cjs`) für API/Auth/Geocoder und die Betreiber-Hinweise. `NEXT_PUBLIC_REALTIME_ENABLED` wird dort aktuell nicht geschrieben. Client fetcht `/runtime-config.json` (`cache: 'no-store'`), merged über Env-Fallback. SSR nutzt nur `process.env`.
 
 Dateien: `lib/runtimeConfig.ts`, `frontend/docker/write-runtime-config.cjs`, `frontend/docker/docker-entrypoint.sh`.
 

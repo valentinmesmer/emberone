@@ -15,6 +15,8 @@ import {
 } from '@/components/navigation/NavigationMenu';
 import { BackButton } from '@/components/ui/back-button';
 import { ListSiblingNav } from '@/components/ui/list-sibling-nav';
+import { useInstanceNotices } from '@/hooks/useInstanceNotices';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useWorkspaceNavMenu } from '@/hooks/useWorkspaceNavMenu';
 import { BackHrefOverrideProvider } from '@/lib/navigation/backHrefOverride';
 import { cn } from '@/lib/utils/cn';
@@ -51,6 +53,8 @@ function MobileNavigationShell({
   orgBadge?: number;
   orgBadges?: Record<number, number>;
 }) {
+  const t = useTranslation();
+  const { testNotice } = useInstanceNotices();
   const hasWorkspace = workspaceStripItems.length > 0;
   const workspaceStripScrollRef = useRef<HTMLDivElement>(null);
 
@@ -139,6 +143,14 @@ function MobileNavigationShell({
               contentClassName ?? 'max-w-4xl mx-auto',
             )}
           >
+            {testNotice ? (
+              <p
+                role="note"
+                className="rounded-lg border border-[var(--status-warning-accent)]/40 bg-[var(--status-warning-accent)]/10 px-3 py-2 text-sm text-[var(--text-secondary)] sm:px-4"
+              >
+                {t('app.testNotice')}
+              </p>
+            ) : null}
             {leadingContent}
             <div className="flex items-center justify-between gap-2">
               <BackButton />

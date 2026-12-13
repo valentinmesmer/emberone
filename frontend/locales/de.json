@@ -263,7 +263,10 @@
   },
   "app": {
     "title": "EmberOne",
-    "description": "Feuerwehrverwaltung"
+    "description": "Feuerwehrverwaltung",
+    "testNotice": "Testbetrieb – kein öffentliches Angebot. Bitte keine echten Daten eingeben.",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
   },
   "pwa": {
     "offline": {

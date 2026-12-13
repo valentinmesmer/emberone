@@ -15,6 +15,9 @@ export type PublicRuntimeConfig = {
   NEXT_PUBLIC_AUTHENTIK_SCOPE?: string;
   NEXT_PUBLIC_GEOCODER_URL?: string;
   NEXT_PUBLIC_REALTIME_ENABLED?: string;
+  NEXT_PUBLIC_IMPRINT_URL?: string;
+  NEXT_PUBLIC_PRIVACY_URL?: string;
+  NEXT_PUBLIC_TEST_NOTICE?: string;
 };
 
 const RUNTIME_CONFIG_PATH = '/runtime-config.json';
@@ -26,6 +29,9 @@ const KEYS: (keyof PublicRuntimeConfig)[] = [
   'NEXT_PUBLIC_AUTHENTIK_SCOPE',
   'NEXT_PUBLIC_GEOCODER_URL',
   'NEXT_PUBLIC_REALTIME_ENABLED',
+  'NEXT_PUBLIC_IMPRINT_URL',
+  'NEXT_PUBLIC_PRIVACY_URL',
+  'NEXT_PUBLIC_TEST_NOTICE',
 ];
 
 /** Same payload as `public/runtime-config.json` (Docker) and the dev route handler. */
@@ -43,6 +49,12 @@ export function publicRuntimeConfigFromEnv(): PublicRuntimeConfig {
   if (geocoder) o.NEXT_PUBLIC_GEOCODER_URL = geocoder;
   const realtime = process.env.NEXT_PUBLIC_REALTIME_ENABLED;
   if (realtime) o.NEXT_PUBLIC_REALTIME_ENABLED = realtime;
+  const imprint = process.env.NEXT_PUBLIC_IMPRINT_URL;
+  if (imprint) o.NEXT_PUBLIC_IMPRINT_URL = imprint;
+  const privacy = process.env.NEXT_PUBLIC_PRIVACY_URL;
+  if (privacy) o.NEXT_PUBLIC_PRIVACY_URL = privacy;
+  const testNotice = process.env.NEXT_PUBLIC_TEST_NOTICE;
+  if (testNotice) o.NEXT_PUBLIC_TEST_NOTICE = testNotice;
   return o;
 }
 
