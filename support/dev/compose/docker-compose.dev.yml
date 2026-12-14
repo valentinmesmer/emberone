@@ -5,7 +5,7 @@ x-default-env: &default-env
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: emberone-postgres
     environment:
       <<: *default-env
@@ -96,7 +96,7 @@ services:
       - "${EMBERONE_MAIL_UI_PORT:-8025}:8025"
 
   authentik-postgresql:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: emberone-authentik-postgres
     environment:
       <<: *default-env
